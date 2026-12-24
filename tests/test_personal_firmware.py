@@ -198,9 +198,9 @@ class FeedScopeTests(unittest.TestCase):
         import shlex
         sources = [shlex.split(line)[1] for line in (ROOT / 'Scripts/Packages.sh').read_text().splitlines()
                    if line.startswith('UPDATE_PACKAGE ')]
-        self.assertEqual(set(sources), {'vantage', 'openclash', 'diskmanager', 'easytier',
-                                       'viking', 'netspeedtest', 'partexp', 'natmapt',
-                                       'stuntman', 'luci-app-natmapt'})
+        self.assertEqual(set(sources), {'vantage', 'openclash', 'easytier',
+                                        'viking', 'netspeedtest', 'natmapt',
+                                        'stuntman', 'luci-app-natmapt'})
 
 
 class DefconfigLogTests(unittest.TestCase):

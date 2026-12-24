@@ -27,7 +27,7 @@ Actions → `WRT-TEST` → Run workflow：
 - TEST：`true`
 
 此过程仍会准备源码和软件源，但不编译固件。关注日志中 `Personal configuration validated`。
-缺包、依赖冲突、选项被取消应先修复，不要绕过检查。即使 `make defconfig` 返回成功，只要日志含循环依赖也会停止；失败后的 Actions Artifacts 中查看 `build-reports-*`，重点为 `defconfig.log`、`config.txt`、`config-validation.log`（若已执行）。生成的 `Config-...txt` 需包含 11 个应用、EasyTier / NetBird 核心、TUN / WireGuard 模块，且没有三个已删除应用及专用服务、普通 iperf3 和 feeds 的 Tailscale 包。
+缺包、依赖冲突、选项被取消应先修复，不要绕过检查。即使 `make defconfig` 返回成功，只要日志含循环依赖也会停止；失败后的 Actions Artifacts 中查看 `build-reports-*`，重点为 `defconfig.log`、`config.txt`、`config-validation.log`（若已执行）。生成的 `Config-...txt` 需包含 10 个应用、EasyTier / NetBird 核心、TUN / WireGuard 模块，且没有三个已删除应用及专用服务、普通 iperf3 和 feeds 的 Tailscale 包。
 
 ## 下一步 3：正式编译
 
@@ -104,3 +104,10 @@ QCA-ALL #1 的串行编译日志显示下载 `clash-ORE_ARCH.tar.gz` 返回 404�
 - 不要发送 GitHub 密码或访问令牌。日志分享前检查有无自定义密钥 / 私有下载地址。
 
 本地验证：21 项回归测试通过；使用实际 OpenClash Makefile 的编译块复现原来的 `ORE_ARCH` 地址，并在修复后成功执行 ARM64 核心的下载、解压、安装，校验产物为可执行 AArch64 ELF。没有执行该 ARM64 程序，也没有在本地重编译整套固件。
+
+## 2026-12-24：同步上游 CI 修复并切换至 `luci-app-diskmanager`
+
+- 合并上游 `VIKINGYFY/OpenWRT-CI`（`eace0fd8`）的 5 项 CI/构建修复：`WRT-CORE.yml` 改用 `jq` 过滤 `projectsmirrors.json`、移除 `apt-get full-upgrade` 与 `purge firefox`、删除 `prepare-rust.sh` / `rust-prebuilt.mk` 及 `Prepare Rust Toolchain` 步骤改用 OpenWrt 原生 `tools/rust`、`collect-build-reports.sh` 记录 `STAGING_DIR_HOST/bin` 与 Rust 工具链信息、`Scripts/Handles.sh` 为 GnuTLS 添加 `--without-tpm2`、`Scripts/Packages.sh` 新增 `MIGRATE_RUST_PACKAGE_HELPERS()`。
+- 保护个人单机型与停用策略：`Config/IPQ60XX-WIFI-NO.txt` 仅保留 `jdcloud_re-ss-01`，`Auto-Clean.yml` 继续保留在 `.github/workflows-disabled/`。
+- 插件调整（选项 2）：随上游将 `luci-app-mini-diskmanager` 和 `luci-app-partexp` 切换为 `VIKINGYFY/packages` 维护的 `luci-app-diskmanager`，同步更新 `Config/PRIVATE.txt`、`Scripts/Packages.sh`、`tests/test_personal_firmware.py` 与 `docs/PLUGIN-INVENTORY.md`（最终请求 10 个应用）。
+- 本地验证：21 项回归测试与 shell 语法检查通过；推送后需在 Actions 手动新建一次 `WRT-TEST`（`TEST=true`）确认线上配置。

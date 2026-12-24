@@ -4,16 +4,15 @@
 
 **这是当前配置的静态清单，不是已经编译成功的镜像 manifest，也不是路由器现有安装包清单。** 主源码和 feeds 尚未锁定；最终包集合会受默认包、依赖和 `make defconfig` 影响。用户选择已写入 `Config/PRIVATE.txt`，最终以成功的配置检查和镜像 manifest 为准。
 
-## 1. 最终请求的 11 个应用
+## 1. 最终请求的 10 个应用
 
 来源：`Config/GENERAL.txt` 后叠加 `Config/PRIVATE.txt`。尚未执行真实整机 `make defconfig` / 编译。
 
 | 软件包 | 用途 | 状态 |
 |---|---|---|
 | `luci-app-autoreboot` | 定时重启 | 保留 |
-| `luci-app-mini-diskmanager` | 磁盘 / 分区管理 | 保留 |
+| `luci-app-diskmanager` | 磁盘 / 分区管理（由 `VIKINGYFY/packages` 维护，替代原 `mini-diskmanager` 与 `partexp`） | 保留（随上游切换） |
 | `luci-app-natmapt` | NATMap 端口映射 | 保留 |
-| `luci-app-partexp` | 分区扩容 / 挂载 | 保留 |
 | `luci-app-upnp` | UPnP 端口映射 | 保留 |
 | `luci-app-wolultra` | 网络唤醒 | 保留 |
 | `luci-app-openclash` | 代理 / 分流，配置请求内置 Mihomo 核心 | 添加，默认关闭 |
@@ -165,11 +164,9 @@ kmod-wireguard
 |---|---|---|
 | `vantage` | `anothaDev/luci-theme-vantage` | `main` |
 | `openclash` | `vernesong/OpenClash` | `dev` |
-| `diskmanager` | `4IceG/luci-app-mini-diskmanager` | `main` |
 | `easytier` | `EasyTier/luci-app-easytier` | `main` |
 | `viking` | `VIKINGYFY/packages` | `main` |
 | `netspeedtest` | `sirpdboy/netspeedtest` | `main` |
-| `partexp` | `sirpdboy/luci-app-partexp` | `main` |
 | `natmapt` | `muink/openwrt-natmapt` | `master` |
 | `stuntman` | `muink/openwrt-stuntman` | `master` |
 | `luci-app-natmapt` | `muink/luci-app-natmapt` | `master` |
@@ -178,7 +175,7 @@ NetBird 和 whzhni1 Tailscale 由 `Scripts/PRIVATE.sh` 另行固定提交引入�
 
 ## 7. 配置计数及下一步
 
-`GENERAL.txt` 当前显式选择 108 个软件包：9 个应用、57 个内核模块、42 个其他组件。这不是最终镜像包总数。
+`GENERAL.txt` 当前显式选择 107 个软件包：8 个应用、57 个内核模块、42 个其他组件。这不是最终镜像包总数。
 
 应用选择已经确认；请先运行配置检查，再编译。NetBird / Tailscale 新源码由 `Scripts/PRIVATE.sh` 引入并固定提交；本清单本身不参与编译。
 
